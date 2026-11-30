@@ -38,3 +38,4 @@
 2026-11-07 10:00 | topic 13 | Set up Swift Grab in one minute. | media/2026-11-07/swiftgrab-setup.mp4
 2026-11-07 13:00 | topic 18 (add-on) | Need the P D F from an email, not the preview? | media/2026-11-07/swiftgrab-attachment.mp4
 2026-11-07 18:00 | topic 3 | Big downloads, slow internet during the day? | media/2026-11-07/swiftgrab-night.mp4
+2026-12-01 13:00 | topic 10 | Tired of apps that charge you every single month? | media/2026-12-01/swiftgrab-pay-once.mp4
