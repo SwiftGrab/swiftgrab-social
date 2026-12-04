@@ -1,0 +1,8 @@
+{"voice": "af_heart", "secs": 28, "lines": [
+ {"t": 0.3, "text": "Downloading a huge file, and it fails halfway?"},
+ {"t": 4.3, "text": "Swift Grab keeps every part it already downloaded."},
+ {"t": 9.6, "text": "Just click Resume."},
+ {"t": 13.4, "text": "If the link expired, it gets a fresh one and keeps going."},
+ {"t": 18.6, "text": "Even files bigger than ten gigabytes finish."},
+ {"t": 24.3, "text": "Try it free for thirty days, at get swift grab dot com."}
+]}
