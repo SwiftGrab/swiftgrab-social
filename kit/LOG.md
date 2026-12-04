@@ -40,3 +40,4 @@
 2026-11-07 18:00 | topic 3 | Big downloads, slow internet during the day? | media/2026-11-07/swiftgrab-night.mp4
 2026-12-01 13:00 | topic 10 | Tired of apps that charge you every single month? | media/2026-12-01/swiftgrab-pay-once.mp4
 2026-12-03 13:00 | topic 17 (add-on) | Tiny thumbnail, and you want to see the whole picture? | media/2026-12-03/swiftgrab-full-size.mp4
+2026-12-05 13:00 | topic 1 (big files / expired link) | Downloading a huge file, and it fails halfway? | media/2026-12-05/swiftgrab-big-files.mp4

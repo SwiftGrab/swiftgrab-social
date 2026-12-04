@@ -19,6 +19,7 @@ Metricool brand id **7635540**. Website **getswiftgrab.com**. Product: SwiftGrab
 - "Rip this page" in the add-on popup: collects every picture and video on a gallery page in one go, in full size, into one folder ("Scroll to load more first" option).
 - "Capture while browsing": turn it on, open posts as usual, then send everything that loaded to SwiftGrab.
 - Pairing: the add-on connects to the app with a pairing code from SwiftGrab's Settings → Browser.
+- (since 1.9.14/1.9.15) If a download link expires halfway, SwiftGrab gets a fresh link and keeps the part already downloaded; files over 10 GB download and resume.
 
 ## Rules
 - Show the **real app**: use the screenshots in `kit/screens/` (app-main, addon-popup, addon-settings, app-license, tut-*). Dialogs not in a screenshot are drawn in the app's dark style with `real.css` (`.qt`). Logo/icon only from `kit/logo.svg` / `kit/icon.svg`.
