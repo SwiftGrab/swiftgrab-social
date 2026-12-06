@@ -35,6 +35,8 @@ Metricool's free plan allows 20 scheduled posts per calendar month; every video 
 - At most one widescreen YouTube tutorial per week.
 - Always count the month's posts first and stay at 19 or fewer. If Metricool says "account limit", stop and tell the owner.
 
+> Dec 5, 2026: the "huge download failed / expired link / 10 GB+" video (topic 1 angle) brought ~15 Facebook visits and 9 installer downloads in one day. Prefer problem-first hooks (a failed or slow download) over feature tours.
+
 ## Topics (rotate; pick the 3 least recently used in `kit/LOG.md`, all different)
 1. Resume after Wi-Fi drops (78% → continues, even after restart)
 2. Speed: one big file in 8 parts at once, live MB/s
