@@ -13,3 +13,10 @@ If SwiftGrab is hidden in the tray when the daily update check finds a new versi
 balloon shows; opening the window later shows just the blue link. Show the UpdateDialog the next
 time the window is opened (once per version, unless "Skip this version"). ui/main_window.py check_updates/show_normal.
 Seen with 1.9.14: 5 PCs got update.json, only 2 installer downloads after a day.
+
+## Next update: contact email in the app -> support@getswiftgrab.com (asked 2026-12-08, NOT now)
+Owner: change every email address shown in the software to support@getswiftgrab.com.
+When the PC is linked: add as item 0r in NEXT_UPDATE.md, then grep the app, add-on and installer for
+"@" addresses (e.g. salesswiftgrab@gmail.com) in app/ (About, Help, license/trial dialogs, error
+messages, update dialog), extension/ (popup, options, manifest "author"/homepage), installer.iss
+(AppContact / support info) and release_notes.txt, and replace them with support@getswiftgrab.com.
