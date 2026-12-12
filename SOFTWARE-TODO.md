@@ -20,3 +20,12 @@ When the PC is linked: add as item 0r in NEXT_UPDATE.md, then grep the app, add-
 "@" addresses (e.g. salesswiftgrab@gmail.com) in app/ (About, Help, license/trial dialogs, error
 messages, update dialog), extension/ (popup, options, manifest "author"/homepage), installer.iss
 (AppContact / support info) and release_notes.txt, and replace them with support@getswiftgrab.com.
+
+## Next update: update pop-up shows reliably (owner, 2026-12-11 – laptop never showed it for 1.9.16)
+Causes in app/ui/main_window.py check_updates(): (1) automatic check only every 20 h
+(updater.CHECK_EVERY_HOURS, saved last_update_check) – a PC that checked before a release waits up to
+20 h; (2) when SwiftGrab starts hidden in the tray (start with Windows) the pop-up is skipped
+("if not manual and not self.isVisible(): return"), only a tray balloon + status-bar link.
+Fix: always check once ~20 s after start (ignore the 20 h rule at startup), recheck every 6 h; remember
+a pending update and show the UpdateDialog the first time the main window is shown/restored
+(showEvent / show_normal); keep the tray balloon.
