@@ -40,7 +40,8 @@ Metricool's free plan allows 20 scheduled posts per calendar month; every video 
 > Dec 12, 2026 – owner: change the tone. From the Dec 15 video on use the WARM look and the LO-FI music:
 > `<body class="theme-warm">` in the video page, music `BARS=14 STYLE=lofi python3 kit/music.py <1-3> /tmp/m.wav`
 > (rotate 1–3). Keep the problem-first hooks. (Old blue theme + EDM tracks = the November/early-December style.)
-> No presenter/avatar for now (owner dropped it).
+> Voice-over stays on every video (owner wants someone explaining); new style uses the male voice
+> "am_michael" in the voice json unless the owner says otherwise. No presenter/avatar for now.
 
 ## Topics (rotate; pick the 3 least recently used in `kit/LOG.md`, all different)
 1. Resume after Wi-Fi drops (78% → continues, even after restart)
