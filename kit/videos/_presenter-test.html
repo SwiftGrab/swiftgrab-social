@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="fx.css"><link rel="stylesheet" href="real.css"></head><body>
+<div class="bg"></div><div class="grid"></div>
+<script src="lib.js"></script><script src="fx.js"></script><script src="realfx.js"></script>
+<script src="voice/_presenter-test.lips.js"></script><script src="presenter.js"></script><script>
+const P = presenter(document.body, {x: 140, y: 560, h: 1000}).point(4, 6.5);
+function frame(t){ common(t); P.frame(t); }
+</script></body></html>
