@@ -31,3 +31,11 @@ body{position:relative;font-family:"Inter",sans-serif;color:#EEF3FF;background:#
 .url{margin-top:36px;font-size:46px;font-weight:700}
 .small{margin-top:18px;font-size:32px;color:#A7B3D6}
 .cursor{position:absolute;width:70px;height:70px;opacity:0;z-index:5}
+/* theme-warm (Dec 2026): sunset colours instead of the usual blue; add class="theme-warm" to <body> */
+body.theme-warm{background:#170c1f}
+body.theme-warm .bg{background:
+ radial-gradient(760px 640px at calc(28% + var(--gx,0px)) 20%,rgba(255,94,98,.38),transparent 70%),
+ radial-gradient(680px 560px at calc(82% - var(--gx,0px)) 70%,rgba(255,170,51,.30),transparent 70%),
+ radial-gradient(900px 700px at 50% 112%,rgba(155,81,224,.34),transparent 70%),
+ linear-gradient(180deg,#1d0f2b 0%,#2a1230 55%,#1a0d22 100%)}
+body.theme-warm .grid{background-image:radial-gradient(rgba(255,214,170,.10) 1.6px,transparent 1.7px);background-size:44px 44px}

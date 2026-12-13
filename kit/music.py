@@ -1,6 +1,7 @@
 """Original synthesized background tracks for the SwiftGrab promo videos (royalty-free, made here).
 120 BPM, 16 s = 8 bars. Bars 1-2: intro build, drop at 4.0 s, impact at 12.0 s (end card), fade out.
 Usage: python3 music.py <any number; 6 different tracks rotate> <out.wav>
+       STYLE=lofi python3 music.py <1-3> <out.wav>   (calm lo-fi beat, Dec 2026)
 """
 import sys
 import numpy as np
@@ -196,8 +197,85 @@ def build(variant):
     return st
 
 
+# ---------------------------------------------------------------- lo-fi style (STYLE=lofi)
+# Calm, warm "study beat": soft electric piano chords, dusty boom-bap drums, round bass,
+# vinyl crackle. Same length rules (BARS*2 s) and a soft chime on the end card (DUR-4 s).
+LOFI = {
+    1: dict(key=62, prog=[(0, [0, 3, 7, 10, 14]), (5, [0, 4, 7, 11, 14]), (10, [0, 4, 7, 11, 14]), (3, [0, 4, 7, 11])]),  # Dm9 G
+    2: dict(key=60, prog=[(0, [0, 4, 7, 11, 14]), (9, [0, 3, 7, 10]), (2, [0, 3, 7, 10, 14]), (7, [0, 4, 7, 10])]),     # Cmaj9
+    3: dict(key=57, prog=[(0, [0, 3, 7, 10]), (5, [0, 3, 7, 10, 14]), (10, [0, 4, 7, 11]), (8, [0, 4, 7, 11, 14])]),    # Am7
+}
+
+
+def epiano(m, n):
+    t = np.arange(n) / SR
+    f = note(m)
+    x = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 6) \
+        + 0.12 * np.sin(2 * np.pi * 3.01 * f * t) * np.exp(-t * 9)
+    trem = 1 + 0.12 * np.sin(2 * np.pi * 4.5 * t)
+    return x * trem * np.exp(-t * 1.1) * np.minimum(1, t / 0.006)
+
+
+def build_lofi(variant):
+    V = LOFI[(variant - 1) % len(LOFI) + 1]
+    bpm = 84.0
+    beat = 60 / bpm
+    bar = 4 * beat
+    drums, keys, bass, fx = (np.zeros(N) for _ in range(4))
+    t = 0.0
+    b = 0
+    while t < DUR:
+        root_off, iv = V["prog"][b % 4]
+        root = V["key"] + root_off
+        n = int(bar * SR * 1.05)
+        ch = sum(epiano(root + i, n) for i in iv) / len(iv)
+        place(keys, lp(ch, 2400), t, 0.55)
+        place(keys, lp(sum(epiano(root + 12 + i, int(beat * SR)) for i in iv[1:4]) / 3, 2000), t + 2.5 * beat, 0.22)
+        for k in range(4):
+            tb = t + k * beat
+            sw = 0.03 if k % 2 else 0.0           # lazy swing
+            if b >= 1 or k >= 2:
+                if k in (0, 2):
+                    place(drums, lp(kick(), 1800), tb, 0.65)
+                if k == 2 and b % 2:
+                    place(drums, lp(kick(), 1800), tb + beat * 0.75, 0.4)
+                if k in (1, 3):
+                    place(drums, lp(clap(), 3500), tb + sw, 0.42)
+            for h in (0, 0.5):
+                place(drums, lp(hat(), 7000), tb + h * beat + (sw if h else 0), 0.16 if h else 0.22)
+        bn = int(beat * 1.8 * SR)
+        tt = np.arange(bn) / SR
+        bs = np.sin(2 * np.pi * note(root - 24) * tt) * np.exp(-tt * 1.6) * np.minimum(1, tt / 0.01)
+        place(bass, bs, t, 0.55)
+        place(bass, bs * 0.7, t + 2 * beat, 0.5)
+        t += bar
+        b += 1
+    # vinyl crackle + hiss
+    crack = np.zeros(N)
+    for i in rng.integers(0, N, int(DUR * 22)):
+        crack[i] = rng.uniform(-1, 1)
+    fx += lp(crack, 5000) * 0.25 + lp(hp(rng.standard_normal(N), 2000), 6000) * 0.006
+    # soft chime on the end card
+    ce = DUR - 4.0
+    for k, m in enumerate((V["key"] + 24, V["key"] + 31, V["key"] + 36)):
+        n = int(2.5 * SR)
+        tt = np.arange(n) / SR
+        place(fx, np.sin(2 * np.pi * note(m) * tt) * np.exp(-tt * 1.8), ce + k * 0.09, 0.18)
+    mix = lp(drums, 9000) + keys + bass + fx
+    d = int(0.015 * SR)
+    left = mix
+    right = mix - keys + np.concatenate([np.zeros(d), keys[:-d]])
+    st = np.tanh(np.stack([left, right], 1) * 1.05)
+    st /= np.max(np.abs(st)) / 0.85
+    f = int(1.2 * SR)
+    st[-f:] *= np.linspace(1, 0, f)[:, None]
+    st[: int(0.4 * SR)] *= np.linspace(0, 1, int(0.4 * SR))[:, None]
+    return st
+
+
 if __name__ == "__main__":
     from scipy.io import wavfile
     v, out = (int(sys.argv[1]) - 1) % len(VARIANTS) + 1, sys.argv[2]
-    wavfile.write(out, SR, (build(v) * 32767).astype(np.int16))
+    track = build_lofi(int(sys.argv[1])) if os.environ.get("STYLE") == "lofi" else build(v)
+    wavfile.write(out, SR, (track * 32767).astype(np.int16))
     print("wrote", out)

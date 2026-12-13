@@ -37,6 +37,11 @@ Metricool's free plan allows 20 scheduled posts per calendar month; every video 
 
 > Dec 5, 2026: the "huge download failed / expired link / 10 GB+" video (topic 1 angle) brought ~15 Facebook visits and 9 installer downloads in one day. Prefer problem-first hooks (a failed or slow download) over feature tours.
 
+> Dec 12, 2026 – owner: change the tone. From the Dec 15 video on use the WARM look and the LO-FI music:
+> `<body class="theme-warm">` in the video page, music `BARS=14 STYLE=lofi python3 kit/music.py <1-3> /tmp/m.wav`
+> (rotate 1–3). Keep the problem-first hooks. (Old blue theme + EDM tracks = the November/early-December style.)
+> No presenter/avatar for now (owner dropped it).
+
 ## Topics (rotate; pick the 3 least recently used in `kit/LOG.md`, all different)
 1. Resume after Wi-Fi drops (78% → continues, even after restart)
 2. Speed: one big file in 8 parts at once, live MB/s
