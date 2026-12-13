@@ -42,6 +42,9 @@ Metricool's free plan allows 20 scheduled posts per calendar month; every video 
 > (rotate 1–3). Keep the problem-first hooks. (Old blue theme + EDM tracks = the November/early-December style.)
 > Voice-over stays on every video (owner wants someone explaining); new style uses the male voice
 > "am_michael" in the voice json unless the owner says otherwise. No presenter/avatar for now.
+> THUMBNAIL (owner: "never blank"): use `node kit/thumb.js "<short hook, <b>yellow part</b>>" <screen in kit/screens
+> matching the topic, e.g. app-main.webp / addon-popup.webp> "<sticker, e.g. Fix it free>" <raw.mp4> <cover.jpg> <final.mp4>`
+> instead of kit/cover.py: big headline, tilted app screenshot, 3 feature chips, logo. Look at the cover before scheduling.
 
 ## Topics (rotate; pick the 3 least recently used in `kit/LOG.md`, all different)
 1. Resume after Wi-Fi drops (78% → continues, even after restart)

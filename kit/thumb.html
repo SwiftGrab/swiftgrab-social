@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+/* Thumbnail / cover (1080x1920). Filled by kit/thumb.js: ?h=<headline html>&s=<screen file>&tag=<sticker> */
+.wrap{position:absolute;inset:0}
+.hl{position:absolute;left:60px;right:60px;top:300px;text-align:center;font-family:"Inter Display","Inter",sans-serif;
+  font-weight:900;font-size:128px;line-height:1.02;letter-spacing:-2px;color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.45)}
+.hl b{color:#FFC21A}
+.shot{position:absolute;left:70px;right:70px;top:840px;border-radius:26px;overflow:hidden;
+  box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 3px rgba(255,255,255,.12);transform:rotate(-3deg)}
+.shot img{display:block;width:100%}
+.tag{position:absolute;right:70px;top:770px;background:#FFC21A;color:#1a1020;font-weight:900;font-size:46px;
+  padding:16px 30px;border-radius:999px;transform:rotate(6deg);box-shadow:0 14px 30px rgba(0,0,0,.4);z-index:5}
+.chips{position:absolute;left:0;right:0;top:1440px;display:flex;justify-content:center;gap:22px}
+.chips span{font-size:40px;font-weight:800;color:#fff;background:rgba(255,255,255,.1);border:2px solid rgba(255,194,26,.55);padding:14px 26px;border-radius:999px}
+.logo{position:absolute;left:0;right:0;bottom:120px;text-align:center}
+.logo img{width:560px}
+.sub{position:absolute;left:0;right:0;bottom:70px;text-align:center;font-size:40px;font-weight:700;color:#ffe2c4}
+</style></head><body class="theme-warm"><div class="bg"></div><div class="grid"></div>
+<div class="wrap"><div class="hl" id="hl"></div><div class="tag" id="tag"></div>
+<div class="shot"><img id="shot"></div>
+<div class="chips"><span>⚡ Faster</span><span>⏯ Resume</span><span>🗓 Schedule</span></div>
+<div class="logo"><img src="logo-band.png"></div><div class="sub">Free 30-day trial · getswiftgrab.com</div></div>
+<script>
+const q=new URLSearchParams(location.search);
+document.getElementById('hl').innerHTML=q.get('h')||'';
+const tg=q.get('tag'); if(tg) document.getElementById('tag').textContent=tg; else document.getElementById('tag').remove();
+document.getElementById('shot').src='screens/'+(q.get('s')||'app-main.webp');
+</script></body></html>
