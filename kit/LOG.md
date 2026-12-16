@@ -46,3 +46,4 @@
 2026-12-11 13:00 | topic 18 (add-on, PDF from email, problem-first) | Tried to save a PDF from an email, and got a blurry picture? | media/2026-12-11/swiftgrab-pdf-preview.mp4
 2026-12-13 13:00 | topic 15 (app, queue, problem-first) | Twenty downloads at once, and everything crawls? (NEW STYLE: warm, lo-fi, male voice, thumb.js cover) | media/2026-12-13/swiftgrab-too-many-v2.mp4
 2026-12-15 13:00 | topic 20 (add-on, capture, problem-first, NEW STYLE lofi 2) | Browsed for an hour, and now you can't find the pictures you liked? | media/2026-12-15/swiftgrab-lost-pictures.mp4
+2026-12-17 13:00 | topic 6 (app, speed limit, problem-first, NEW STYLE lofi 3) | Your games and video calls lag every time something downloads? | media/2026-12-17/swiftgrab-laggy-internet.mp4
