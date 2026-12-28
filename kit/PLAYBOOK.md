@@ -44,6 +44,7 @@ Metricool's free plan allows 20 scheduled posts per calendar month; every video 
 > "am_michael" in the voice json unless the owner says otherwise. No presenter/avatar for now.
 > THUMBNAIL (owner: "never blank"): use `node kit/thumb.js "<short hook, <b>yellow part</b>>" <screen in kit/screens
 > matching the topic, e.g. app-main.webp / addon-popup.webp> "<sticker, e.g. Fix it free>" <raw.mp4> <cover.jpg> <final.mp4>`
+> (the screen argument is the bare file name, e.g. app-main.webp, NOT kit/screens/app-main.webp, or the picture is blank)
 > instead of kit/cover.py: big headline, tilted app screenshot, 3 feature chips, logo. Look at the cover before scheduling.
 
 ## Topics (rotate; pick the 3 least recently used in `kit/LOG.md`, all different)

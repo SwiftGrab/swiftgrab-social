@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="fx.css"><link rel="stylesheet" href="real.css">
+<style>
+/* voice-over video: scenes follow kit/voice/2026-12-29-browser-hours.json */
+.sub{position:absolute;left:60px;right:60px;top:1600px;text-align:center;font-family:"Inter Display","Inter",sans-serif;font-weight:800;font-size:54px;line-height:1.2;opacity:0}
+.sub b{color:#FFC21A}
+.dlp{position:absolute;left:100px;width:880px;border-radius:22px;background:#fff;color:#0f172a;box-shadow:0 40px 100px rgba(0,0,0,.6);opacity:0;overflow:hidden;font-family:"Segoe UI","Inter",sans-serif}
+.dlp .hd{padding:22px 30px;font-size:30px;font-weight:800;border-bottom:2px solid #e2e8f0}
+.dlp .row{padding:28px 30px 34px;font-size:32px;font-weight:700}
+.dlp .row small{display:block;color:#b91c1c;font-size:30px;margin-top:10px;font-weight:800}
+.dlp .pb{height:16px;border-radius:8px;background:#e2e8f0;margin-top:20px;overflow:hidden}.dlp .pb i{display:block;height:100%;background:#94a3b8;width:12%}
+.page .hero{padding:40px 36px 50px}
+.page .hero h5{margin:0;font-size:44px}.page .hero p{margin:14px 0 30px;font-size:28px;color:#475569}
+.page .dlbtn{display:inline-block;background:#2563eb;color:#fff;font-size:34px;font-weight:800;padding:22px 44px;border-radius:16px}
+.page .dlbtn.hot{background:#FFC21A;color:#14110a;box-shadow:0 0 0 9px rgba(255,194,26,.35)}
+.wifi{position:absolute;left:80px;width:920px;top:1020px;text-align:center;font-size:48px;font-weight:900;opacity:0}
+.wifi.bad{color:#fca5a5}.wifi.good{color:#86efac}
+#chips .chip{font-size:40px}
+</style></head><body class="theme-warm">
+<div class="bg"></div><div class="grid"></div>
+<div class="layer" id="h1" style="top:240px;opacity:1"><div class="h" id="h1t" style="font-size:92px"><b>3 hours</b> left on one download? 😩</div></div>
+<div class="dlp" id="dlp" style="top:720px"><div class="hd">Downloads</div>
+ <div class="row">🗜️ course-videos.zip · 4.2 GB<div class="pb"><i id="bpb"></i></div><small id="bleft">0.4 MB/s · 3 hours left</small></div></div>
+<div class="page" id="pg" style="left:60px;top:520px"><div class="ub"><i></i><i></i><i></i><div class="u">files.example.com/course</div></div>
+ <div class="hero"><h5>Course videos (all lessons)</h5><p>course-videos.zip · 4.2 GB</p><span class="dlbtn" id="dlbtn">⬇ Download</span></div></div>
+<div class="shot" id="sw" style="left:60px;top:1050px;width:960px"><img src="screens/tut-working.webp"></div>
+<div class="card" id="toast" style="position:absolute;left:80px;top:700px;opacity:0"><div class="top"><img src="icon.svg">course-videos.zip · 4.2 GB</div>
+ <div class="segs" id="segs"></div><div class="meta"><span id="spd">38.4 MB/s</span><span id="pct">8%</span></div></div>
+<div class="wifi bad" id="wifi">📶 Wi-Fi lost · paused at 71%</div>
+<div class="layer" id="chips" style="top:760px"><div style="width:960px"><span class="chip" id="c0">Chrome</span><span class="chip" id="c1">Edge</span><span class="chip" id="c2">Brave</span><span class="chip" id="c3">Firefox</span></div></div>
+<div class="shot" id="pop" style="left:280px;top:960px;width:520px"><img src="screens/addon-popup.webp"></div>
+<div class="sub" id="sub"></div>
+<div class="disc" id="disc">Illustration. Real speed depends on your connection and the server.</div>
+<div class="cursor" id="cur"></div>
+<script src="lib.js"></script><script src="fx.js"></script><script src="realfx.js"></script><script>
+chrome(); endcard2('Click Download. <b>SwiftGrab does the rest.</b>'); $('#cur').innerHTML = CURSOR;
+splitWords($('#h1t'));
+const segs = $('#segs'); for (let i = 0; i < 8; i++) segs.appendChild(document.createElement('div')).appendChild(document.createElement('i'));
+function setP(p) { segs.querySelectorAll('i').forEach((e, i) => e.style.width = Math.min(100, p * 100 * (0.94 + 0.012 * i)) + '%'); }
+const CAPS = [[4.3, 9.5, 'Add-on on → just click <b>Download</b>'],
+              [9.6, 13.3, 'SwiftGrab takes over: <b>8 parts at once</b>'],
+              [13.4, 18.5, 'Wi-Fi drops? <b>It picks up again</b>'],
+              [18.6, 24.0, 'Works in <b>all the main browsers</b>']];
+const parts = makeParticles(60, 62);
+function prog(t) { // download progress for the SwiftGrab card
+  if (t < 13.4) return lerp(.08, .71, seg(t, 9.6, 13.3));
+  if (t < 15.6) return .71;                       // paused while Wi-Fi is gone
+  return lerp(.71, 1, seg(t, 15.6, 17.4));
+}
+function frame(t) {
+  common(t); beatBg(t); streaks(t); flash(t, [24.0]); wipe(t, t < 6 ? 4.2 : t < 11 ? 9.55 : t < 16 ? 13.35 : t < 21 ? 18.55 : 24.0);
+  const c = CAPS.find(x => t >= x[0] && t < x[1]); const sub = $("#sub");
+  if (c) { if (sub.dataset.k !== String(c[0])) { sub.innerHTML = c[2]; sub.dataset.k = c[0]; } show(sub, t, c[0], c[1] - .05, .25); } else sub.style.opacity = 0;
+  $("#h1").style.display = t < 4.2 ? "" : "none"; words($("#h1"), t, .2, .13, 4.1);
+  const cur = $('#cur');
+  // hook: the browser's own slow download
+  if (t < 4.2) { pop($('#dlp'), t, .7, 4.15); $('#bpb').style.width = lerp(11, 12.5, seg(t, .7, 4)) + '%';
+    $('#bleft').textContent = t > 2.4 ? '0.3 MB/s · 3 hours 12 min left' : '0.4 MB/s · 3 hours left'; } else $('#dlp').style.opacity = 0;
+  // scene 2: a made-up page, click Download, SwiftGrab's window opens
+  if (t > 4.2 && t < 9.55) { pop($('#pg'), t, 4.3, 9.5); const b = $('#dlbtn').getBoundingClientRect();
+    cursorMove(cur, t, 5.6, 7.0, [900, 1750], [b.left + b.width * .5, b.top + b.height * .6], 9.4);
+    $('#dlbtn').className = t > 7.0 && t < 7.6 ? 'dlbtn hot' : 'dlbtn';
+    shot($('#sw'), t, 7.6, 9.5, 1, 1.04, 500, 300, 1000); } else { $('#pg').style.opacity = 0; $('#sw').style.opacity = 0; cur.style.opacity = 0; }
+  // scenes 3-4: SwiftGrab's card, 8 parts, Wi-Fi drop and resume
+  if (t > 9.55 && t < 18.55) { pop($('#toast'), t, 9.6, 18.5); const p = prog(t); setP(p);
+    $('#pct').textContent = p >= 1 ? '100% ✓' : Math.round(p * 100) + '%';
+    const paused = t > 13.4 && t < 15.6;
+    $('#spd').textContent = p >= 1 ? 'Done in 4 min ✓' : paused ? 'Paused · waiting for Wi-Fi' : '38.4 MB/s';
+    $('#spd').className = p >= 1 ? 'green' : '';
+    const w = $('#wifi'); if (t > 13.5 && t < 18.4) { w.style.opacity = Math.min(seg(t, 13.5, 13.8), 1 - seg(t, 18.1, 18.4));
+      if (t < 15.6) { w.className = 'wifi bad'; w.textContent = '📶 Wi-Fi lost · paused at 71%'; } else { w.className = 'wifi good'; w.textContent = '✓ Wi-Fi back · continued from 71%'; } } else w.style.opacity = 0;
+  } else { $('#toast').style.opacity = 0; $('#wifi').style.opacity = 0; }
+  show($('#disc'), t, 9.7, 13.3);
+  // scene 5: browsers + the add-on popup
+  if (t > 18.55 && t < 24) { show($('#chips'), t, 18.6, 23.95); ['#c0', '#c1', '#c2', '#c3'].forEach((s, i) => pop($(s), t, 18.8 + i * .18, 23.9));
+    shot($('#pop'), t, 19.4, 23.95, 1, 1.05, 280, 326, 560); } else { $('#chips').style.opacity = 0; $('#pop').style.opacity = 0; }
+  if (t < 24) burst(parts, t, t < 18 ? 17.5 : 20.6, 540, t < 18 ? 820 : 760); else burst(parts, t, 24.0, 540, 760);
+  if (t >= 24) { pop($("#end"), t, 24.0, null, .55); $("#end").style.transform += ` scale(${1 + pulse(t) * .02})`; } else $("#end").style.opacity = 0;
+}
+</script></body></html>
