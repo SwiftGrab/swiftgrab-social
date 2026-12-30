@@ -1,0 +1,85 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="fx.css"><link rel="stylesheet" href="real.css">
+<style>
+/* voice-over video: scenes follow kit/voice/2026-12-31-clipboard-chat.json */
+.sub{position:absolute;left:60px;right:60px;top:1600px;text-align:center;font-family:"Inter Display","Inter",sans-serif;font-weight:800;font-size:54px;line-height:1.2;opacity:0}
+.sub b{color:#FFC21A}
+.chips3{position:absolute;left:60px;right:60px;display:flex;flex-direction:column;align-items:center;gap:22px;opacity:0}
+.chips3 span{font-size:46px;font-weight:900;padding:20px 38px;border-radius:999px;background:#121B3A;border:3px solid rgba(61,220,151,.6);opacity:0}
+.qt .field{display:flex;align-items:center;gap:18px;margin-top:20px;font-size:28px}
+.qt .field label{width:150px;color:#bdbdbd}
+.qt .field .v{flex:1;background:#1c1c1c;border:1px solid #4a4a4a;border-radius:8px;padding:12px 16px;color:#fff;white-space:nowrap;overflow:hidden}
+.lnk{margin:40px 36px;font-size:34px}.lnk a{color:#1d4ed8;text-decoration:underline}
+.ctx{position:absolute;width:480px;background:#fff;color:#111;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.45);font-family:"Segoe UI","Inter",sans-serif;font-size:30px;padding:10px 0;opacity:0}
+.ctx div{padding:14px 26px}.ctx .hi{background:#e0ecff}
+.clip{position:absolute;left:80px;right:80px;padding:26px 30px;border-radius:22px;background:#121B3A;border:3px solid rgba(255,194,26,.7);font-size:32px;font-weight:700;opacity:0;white-space:nowrap;overflow:hidden}
+.clip small{display:block;font-size:26px;color:#A7B3D6;margin-bottom:8px}
+.eye{position:absolute;left:0;right:0;text-align:center;opacity:0}
+.eye img{width:220px}.eye div{font-size:44px;font-weight:900;margin-top:20px}
+.chat{position:absolute;left:90px;width:900px;opacity:0;font-family:"Segoe UI","Inter",sans-serif}
+.chat .who{font-size:28px;color:#e7d6c3;margin:0 0 10px 18px;font-weight:700}
+.chat .msg{background:#fff;color:#111;border-radius:30px 30px 30px 8px;padding:30px 34px;font-size:36px;line-height:1.35;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.chat .msg a{color:#1d4ed8;text-decoration:underline;border-radius:6px;padding:0 4px}
+.chat .msg a.sel{background:#93c5fd;color:#0b2a6b;text-decoration:none}
+.chat .time{font-size:22px;color:#64748b;margin-top:14px}
+.keys{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:22px;opacity:0}
+.keys span{font-family:"Inter",sans-serif;font-size:56px;font-weight:900;color:#14110a;background:#FFC21A;border-radius:18px;padding:18px 34px;box-shadow:0 10px 0 #b07f00}
+</style></head><body class="theme-warm">
+<div class="bg"></div><div class="grid"></div>
+<div class="layer" id="h1" style="top:250px;opacity:1"><div class="h" id="h1t" style="font-size:90px">Got a download link <b>in a chat?</b> 💬</div></div>
+<div class="chat" id="chat" style="top:640px"><div class="who">Sam</div>
+ <div class="msg">Here are all the holiday photos 📸<br><a id="lk">https://files.example.com/holiday-photos.zip</a><div class="time">3.4 GB · 9:41 PM</div></div></div>
+<div class="keys" id="keys" style="top:1080px"><span>Ctrl</span><span>C</span></div>
+<div class="clip" id="clip" style="top:1220px"><small>📋 Copied</small>https://files.example.com/holiday-photos.zip</div>
+<div class="eye" id="eye" style="top:560px"><img src="icon.svg"><div>SwiftGrab spotted a link 👀</div></div>
+<div class="qt" id="dlg" style="left:100px;top:900px"><div class="tb"><img src="icon.svg">Download file<span class="x">✕</span></div>
+ <div class="bd"><div class="field"><label>Link</label><span class="v">https://files.example.com/holiday-photos.zip</span></div>
+ <div class="field"><label>File name</label><span class="v">holiday-photos.zip</span></div>
+ <div class="field"><label>Save to</label><span class="v">Downloads\Compressed</span></div>
+ <div class="row" style="justify-content:flex-end"><div class="b">Later</div><div class="b">Cancel</div><div class="b def" id="go">Start</div></div></div></div>
+<div class="card" id="toast" style="position:absolute;left:80px;top:760px;opacity:0"><div class="top"><img src="icon.svg">holiday-photos.zip · 3.4 GB</div>
+ <div class="segs" id="segs"></div><div class="meta"><span id="spd">0 MB/s</span><span id="pct">0%</span></div></div>
+<div class="chips3" id="ch" style="top:640px"><span>✓ No browser tab</span><span>✓ No pasting</span><span>📂 Sorted into Compressed</span></div>
+<div class="sub" id="sub"></div>
+<div class="disc" id="disc">Illustration. Real speed depends on your connection and the server.</div>
+<div class="cursor" id="cur"></div>
+<script src="lib.js"></script><script src="fx.js"></script><script src="realfx.js"></script><script>
+chrome(); endcard2('Copy the link. <b>SwiftGrab does the rest.</b>'); $('#cur').innerHTML = CURSOR;
+splitWords($('#h1t'));
+const segs = $("#segs"); for (let i = 0; i < 8; i++) segs.appendChild(document.createElement("div")).appendChild(document.createElement("i"));
+const rate = [1, .86, .93, .8, .97, .84, .9, .88];
+function fill8(t, a, b) { const p = seg(t, a, b); let tot = 0; segs.querySelectorAll("i").forEach((e, i) => { const v = clamp(p / rate[i] * .9); e.style.width = v * 100 + "%"; tot += v; }); return Math.min(1, tot / 8); }
+const CAPS = [[4.3, 8.5, 'Just <b>copy</b> it, like always'],
+              [8.6, 13.3, 'SwiftGrab <b>spots the link</b> and asks'],
+              [13.4, 18.5, 'Click Start → <b>8 parts</b> at once'],
+              [18.6, 24.0, 'No tab. No pasting. <b>Sorted.</b>']];
+const parts = makeParticles(60, 94);
+function frame(t) {
+  common(t); beatBg(t); streaks(t); flash(t, [24.0]); wipe(t, t < 6 ? 4.2 : t < 10 ? 8.55 : t < 16 ? 13.35 : t < 21 ? 18.55 : 24.0);
+  const c = CAPS.find(x => t >= x[0] && t < x[1]); const sub = $("#sub");
+  if (c) { if (sub.dataset.k !== String(c[0])) { sub.innerHTML = c[2]; sub.dataset.k = c[0]; } show(sub, t, c[0], c[1] - .05, .25); } else sub.style.opacity = 0;
+  $("#h1").style.display = t < 4.2 ? "" : "none"; words($("#h1"), t, .2, .13, 4.1);
+  const cur = $('#cur');
+  // the chat message, then selecting and copying the link
+  if (t < 8.55) { pop($('#chat'), t, .5, 8.5); const r = $('#lk').getBoundingClientRect();
+    $('#chat').style.top = t < 4.2 ? '640px' : lerp(640, 420, ease(seg(t, 4.3, 4.8))) + 'px';
+    if (t > 4.3) cursorMove(cur, t, 4.6, 5.3, [900, 1750], [r.left + r.width * .85, r.top + r.height * .6], 8.4); else cur.style.opacity = 0;
+    $('#lk').className = t > 5.4 ? 'sel' : '';
+    pop($('#keys'), t, 5.8, 8.4, .25); $('#keys').style.transform += ` scale(${t > 6.2 && t < 6.45 ? .92 : 1})`;
+    pop($('#clip'), t, 6.6, 8.45); } else { $('#chat').style.opacity = 0; $('#keys').style.opacity = 0; $('#clip').style.opacity = 0; }
+  // SwiftGrab notices and opens its window
+  if (t > 8.55 && t < 13.9) { pop($('#eye'), t, 8.7, 13.8); $('#eye').style.transform += ` scale(${1 + .04 * Math.sin(t * 6)})`;
+    pop($('#dlg'), t, 10.0, 13.85); const q = $('#go').getBoundingClientRect();
+    cursorMove(cur, t, 11.6, 13.0, [900, 1750], [q.left + q.width * .5, q.top + q.height * .6], 13.8);
+    $('#go').className = t > 13.4 ? 'b hot' : 'b def'; }
+  else { $('#eye').style.opacity = 0; $('#dlg').style.opacity = 0; }
+  if (t > 8.55 && t < 9.9) cur.style.opacity = 0;
+  if (t > 13.9 && t < 18.55) { cur.style.opacity = 0; pop($('#toast'), t, 13.95, 18.5); const pp = fill8(t, 14.2, 17.8);
+    $('#pct').textContent = Math.round(pp * 100) + '%'; $('#spd').textContent = pp >= 1 ? 'Complete ✓ · in Compressed' : lerp(0, 41.7, ease(seg(t, 14.2, 14.7))).toFixed(1) + ' MB/s · 8 parts'; }
+  else $('#toast').style.opacity = 0;
+  if (t >= 18.55) cur.style.opacity = 0;
+  show($('#disc'), t, 14.0, 18.5);
+  if (t > 18.55 && t < 24) { $('#ch').style.opacity = 1 - seg(t, 23.6, 23.95); [...$('#ch').children].forEach((s, i) => pop(s, t, 18.8 + i * .9)); } else $('#ch').style.opacity = 0;
+  if (t < 24) burst(parts, t, t < 19.5 ? 17.8 : 20.6, 540, t < 19.5 ? 1200 : 760); else burst(parts, t, 24.0, 540, 760);
+  if (t >= 24) { pop($("#end"), t, 24.0, null, .55); $("#end").style.transform += ` scale(${1 + pulse(t) * .02})`; } else $("#end").style.opacity = 0;
+}
+</script></body></html>
