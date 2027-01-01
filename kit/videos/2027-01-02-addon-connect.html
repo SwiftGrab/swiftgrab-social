@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset="utf-8"><base href="../"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="fx.css"><link rel="stylesheet" href="real.css">
+<style>
+/* voice-over video: scenes follow kit/voice/2027-01-02-addon-connect.json (topic 21: add-on setup, pairing, right-click) */
+.sub{position:absolute;left:60px;right:60px;top:1600px;text-align:center;font-family:"Inter Display","Inter",sans-serif;font-weight:800;font-size:54px;line-height:1.2;opacity:0}
+.sub b{color:#FFC21A}
+.np{position:absolute;left:160px;width:760px;border-radius:22px;background:#1e2938;color:#e2e8f0;box-shadow:0 40px 100px rgba(0,0,0,.6);opacity:0;font-family:"Segoe UI","Inter",sans-serif;padding:34px 38px}
+.np .t{display:flex;align-items:center;gap:16px;font-size:38px;font-weight:800}.np .t img{width:56px}
+.np .st{margin-top:28px;font-size:34px;font-weight:800;color:#fca5a5}
+.np .st2{margin-top:12px;font-size:28px;color:#94a3b8}
+.crop{height:470px}
+.patch{position:absolute;background:rgb(30,41,56);font-family:"Inter","Segoe UI",sans-serif;font-size:17px;color:#3DDC97;display:flex;align-items:center;white-space:nowrap}
+.page .hero{padding:40px 36px 50px}
+.page .hero h5{margin:0;font-size:44px}.page .hero p{margin:14px 0 24px;font-size:28px;color:#475569}
+.page .lnk{font-size:34px;font-weight:700;color:#2563eb;text-decoration:underline}
+.page .lnk.hot{background:#dbeafe}
+.cm{position:absolute;width:560px;background:#fff;color:#111827;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.45);font-family:"Segoe UI","Inter",sans-serif;font-size:30px;padding:10px 0;opacity:0}
+.cm div{padding:16px 28px;display:flex;align-items:center;gap:16px}.cm div img{width:36px}
+.cm .sep{height:1px;padding:0;margin:6px 0;background:#e5e7eb}
+.cm .sg.hot{background:#FFC21A;color:#14110a;font-weight:800}
+.ok{position:absolute;left:80px;width:920px;top:1240px;text-align:center;font-size:50px;font-weight:900;color:#86efac;opacity:0}
+</style></head><body class="theme-warm">
+<div class="bg"></div><div class="grid"></div>
+<div class="layer" id="h1" style="top:240px;opacity:1"><div class="h" id="h1t" style="font-size:90px">Add-on <b>won't connect?</b> 🔌</div></div>
+<div class="np" id="np" style="top:760px"><div class="t"><img src="icon.svg">SwiftGrab add-on</div>
+ <div class="st" id="nst">✕ Not connected to the app</div><div class="st2">Downloads stay in the browser</div></div>
+<div class="shot" id="pc" style="left:40px;top:640px;width:1000px"><img src="screens/tut-pairing-code.webp"><div class="ring" id="rg1"></div></div>
+<div class="shot crop" id="as" style="left:60px;top:600px;width:960px"><img src="screens/addon-settings.webp"><div class="patch" id="patch"></div><div class="ring" id="rg2"></div></div>
+<div class="ok" id="ok">✓ Connected to SwiftGrab</div>
+<div class="page" id="pg" style="left:60px;top:520px"><div class="ub"><i></i><i></i><i></i><div class="u">files.example.com/tools</div></div>
+ <div class="hero"><h5>Photo editor (offline setup)</h5><p>photo-editor-setup.exe · 1.8 GB</p><span class="lnk" id="lnk">Download the full installer</span></div></div>
+<div class="cm" id="cm" style="left:300px;top:930px"><div>Open link in new tab</div><div>Save link as…</div><div>Copy link address</div><div class="sep"></div>
+ <div class="sg" id="sg"><img src="icon.svg">Download with SwiftGrab</div></div>
+<div class="card" id="toast" style="position:absolute;left:80px;top:760px;opacity:0"><div class="top"><img src="icon.svg">photo-editor-setup.exe · 1.8 GB</div>
+ <div class="segs" id="segs"></div><div class="meta"><span id="spd">36.2 MB/s</span><span id="pct">0%</span></div></div>
+<div class="sub" id="sub"></div>
+<div class="disc" id="disc">Illustration. Real speed depends on your connection and the server.</div>
+<div class="cursor" id="cur"></div>
+<script src="lib.js"></script><script src="fx.js"></script><script src="realfx.js"></script><script>
+chrome(); endcard2('Pair once. <b>Right-click any link.</b>'); $('#cur').innerHTML = CURSOR;
+splitWords($('#h1t'));
+const segs = $('#segs'); for (let i = 0; i < 8; i++) segs.appendChild(document.createElement('div')).appendChild(document.createElement('i'));
+function setP(p) { segs.querySelectorAll('i').forEach((e, i) => e.style.width = Math.min(100, p * 100 * (0.94 + 0.012 * i)) + '%'); }
+// cover the old version number in the settings screenshot; shows "Connected" after Save & test
+{ const k = 960 / 1100, pt = $('#patch'); Object.assign(pt.style, { left: 272 * k + 'px', top: 462 * k + 'px', width: 330 * k + 'px', height: 40 * k + 'px' }); }
+const CAPS = [[4.3, 9.5, 'SwiftGrab → <b>Settings → Browser</b> → Copy'],
+              [9.6, 13.3, 'Paste in the add-on → <b>Save &amp; test</b>'],
+              [13.4, 18.5, 'Right-click a link → <b>Download with SwiftGrab</b>'],
+              [18.6, 24.0, '<b>8 parts at once</b>, sorted into Programs']];
+const parts = makeParticles(60, 62);
+function frame(t) {
+  common(t); beatBg(t); streaks(t); flash(t, [24.0]); wipe(t, t < 6 ? 4.2 : t < 11 ? 9.55 : t < 16 ? 13.35 : t < 21 ? 18.55 : 24.0);
+  const c = CAPS.find(x => t >= x[0] && t < x[1]); const sub = $("#sub");
+  if (c) { if (sub.dataset.k !== String(c[0])) { sub.innerHTML = c[2]; sub.dataset.k = c[0]; } show(sub, t, c[0], c[1] - .05, .25); } else sub.style.opacity = 0;
+  $("#h1").style.display = t < 4.2 ? "" : "none"; words($("#h1"), t, .2, .13, 4.1);
+  const cur = $('#cur');
+  // hook: the add-on says "not connected"
+  if (t < 4.2) { pop($('#np'), t, .7, 4.15); $('#np').style.transform += ` translateX(${t > 2.2 && t < 2.8 ? Math.sin(t * 60) * 8 : 0}px)`; } else $('#np').style.opacity = 0;
+  // scene 2: SwiftGrab Settings → Browser → Copy the pairing code
+  if (t > 4.2 && t < 9.55) { shot($('#pc'), t, 4.3, 9.5, 1, 1.04, 686, 192, 1000);
+    const p = at($('#pc'), 686, 196, 1000); cursorMove(cur, t, 6.0, 7.4, [900, 1500], p, 9.4);
+    ring($('#rg1'), t, 7.4, 9.4, 640, 168, 92, 48, 1000); } else { $('#pc').style.opacity = 0; if (t < 9.6) cur.style.opacity = 0; }
+  // scene 3: paste in the add-on, Save & test → Connected
+  if (t > 9.55 && t < 13.35) { shot($('#as'), t, 9.6, 13.3, 1, 1.03, 200, 400, 1100);
+    const p = at($('#as'), 200, 485, 1100); cursorMove(cur, t, 10.4, 11.9, [900, 1500], p, 13.3);
+    ring($('#rg2'), t, 11.9, 13.3, 134, 458, 132, 48, 1100);
+    $('#patch').textContent = t > 12.1 ? 'Connected to SwiftGrab ✓' : ''; show($('#ok'), t, 12.2, 13.3, .2); }
+  else { $('#as').style.opacity = 0; $('#ok').style.opacity = 0; if (t > 13.35 && t < 13.4) cur.style.opacity = 0; }
+  // scene 4: a made-up page, right-click the link → Download with SwiftGrab
+  if (t > 13.35 && t < 18.55) { pop($('#pg'), t, 13.4, 18.5); const l = $('#lnk').getBoundingClientRect();
+    cursorMove(cur, t, 13.9, 15.2, [900, 1500], [l.left + 160, l.top + l.height * .6], 18.4);
+    $('#lnk').className = t > 15.2 ? 'lnk hot' : 'lnk';
+    const cm = $('#cm'); cm.style.left = (l.left + 160) + 'px'; cm.style.top = (l.top + l.height) + 'px';
+    if (t > 15.35) pop(cm, t, 15.35, 18.45, .2); else cm.style.opacity = 0;
+    if (t > 16.2) { const s = $('#sg').getBoundingClientRect(); cursorMove(cur, t, 16.2, 17.2, [l.left + 160, l.top + l.height * .6], [s.left + 200, s.top + s.height * .5], 18.4); }
+    $('#sg').className = t > 16.9 ? 'sg hot' : 'sg'; }
+  else { $('#pg').style.opacity = 0; $('#cm').style.opacity = 0; if (t > 18.55) cur.style.opacity = 0; }
+  // scene 5: SwiftGrab's card, 8 parts
+  if (t > 18.55 && t < 24) { pop($('#toast'), t, 18.6, 23.95); const p = lerp(0, 1, seg(t, 18.9, 22.6)); setP(p);
+    $('#pct').textContent = p >= 1 ? '100% ✓' : Math.round(p * 100) + '%';
+    $('#spd').textContent = p >= 1 ? 'Saved in Downloads\\Programs ✓' : '36.2 MB/s'; $('#spd').className = p >= 1 ? 'green' : ''; }
+  else $('#toast').style.opacity = 0;
+  show($('#disc'), t, 18.8, 23.9);
+  if (t < 24) burst(parts, t, t < 18 ? 12.3 : 22.7, 540, t < 18 ? 1420 : 900); else burst(parts, t, 24.0, 540, 760);
+  if (t >= 24) { pop($("#end"), t, 24.0, null, .55); $("#end").style.transform += ` scale(${1 + pulse(t) * .02})`; } else $("#end").style.opacity = 0;
+}
+</script></body></html>
